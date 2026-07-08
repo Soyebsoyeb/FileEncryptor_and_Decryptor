@@ -13,7 +13,7 @@ class IO {
 
     public:
         std::fstream file_stream;
-}
+};
 
 
 #endif

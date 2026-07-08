@@ -22,7 +22,7 @@ struct Task {
 
     // Initializes a Task by taking ownership of the file stream.
     Task(std::fstream &&stream, Action act, std::string filePath)
-        : f_stream(std::move(stream)), action(act), filePath(filePath) {}
+        : filePath(filePath), f_stream(std::move(stream)), action(act) {}
 
     // Converts the task into a string for storage or transmission.
     std::string toString() {
