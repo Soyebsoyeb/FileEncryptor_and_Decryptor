@@ -1,29 +1,34 @@
-no gap can directly copy and paste dlike README.md
-FileEncryptor_and_Decryptor
-🔐 Parallel Encryption and Decryption System
+# 🔐 FileEncryptor_and_Decryptor
+
+**Parallel Encryption and Decryption System**
+
 A robust C++ implementation of encryption and decryption mechanisms using parallel processing techniques. This project demonstrates advanced system programming concepts including process management, task queuing, and file I/O operations with a focus on efficiency and performance.
 
-📋 Overview
+---
+
+## 📋 Overview
+
 This project implements a sophisticated file encryption/decryption system that processes entire directories using a task queue architecture. It features intelligent file state detection, preventing double encryption/decryption, and supports batch processing of multiple files.
 
-🌟 Key Features
-Intelligent Processing: Automatically detects file state (encrypted/decrypted) and applies appropriate action
+---
 
-Task Queue Architecture: Manages encryption/decryption tasks using FIFO queue
+## 🌟 Key Features
 
-Batch Processing: Process entire directories at once
+- **Intelligent Processing** — Automatically detects file state (encrypted/decrypted) and applies the appropriate action
+- **Task Queue Architecture** — Manages encryption/decryption tasks using a FIFO queue
+- **Batch Processing** — Process entire directories at once
+- **Configurable Encryption** — Uses environment-based configuration for encryption keys
+- **Smart File Handling** — Prevents double encryption/decryption
+- **Serialization Support** — Tasks can be serialized for storage/transmission
+- **Robust Error Handling** — Comprehensive error handling for file operations
 
-Configurable Encryption: Uses environment-based configuration for encryption keys
+---
 
-Smart File Handling: Prevents double encryption/decryption
+## 🏗️ Architecture
 
-Serialization Support: Tasks can be serialized for storage/transmission
+### Directory Structure
 
-Robust Error Handling: Comprehensive error handling for file operations
-
-🏗️ Architecture
-Directory Structure
-text
+```
 FileEncryptor_and_Decryptor/
 ├── src/
 │   └── app/
@@ -43,16 +48,24 @@ FileEncryptor_and_Decryptor/
 ├── Makefile
 ├── .env
 └── test/
-Component Breakdown
-Component	File	Purpose
-Main	main.cpp	User input & orchestration
-Process Management	ProcessManagement.cpp	Task queue management
-Task	Task.hpp	Work unit definition
-IO	IO.cpp	File operations
-Cryption	Cryption.cpp	Encryption/decryption
-ReadEnv	ReadEnv.cpp	Configuration loading
-🔄 Program Flow
-text
+```
+
+### Component Breakdown
+
+| Component | File | Purpose |
+|---|---|---|
+| Main | `main.cpp` | User input & orchestration |
+| Process Management | `ProcessManagement.cpp` | Task queue management |
+| Task | `Task.hpp` | Work unit definition |
+| IO | `IO.cpp` | File operations |
+| Cryption | `Cryption.cpp` | Encryption/decryption |
+| ReadEnv | `ReadEnv.cpp` | Configuration loading |
+
+---
+
+## 🔄 Program Flow
+
+```
 1. USER RUNS PROGRAM
    ↓
 2. main() EXECUTES
@@ -92,18 +105,22 @@ text
    ↓
 8. COMPLETION
    └── Program exits
-🚀 Getting Started
-Prerequisites
-C++17 or higher
+```
 
-GCC/G++ compiler
+---
 
-Make build system
+## 🚀 Getting Started
 
-Linux/Unix environment (for fork() and system calls)
+### Prerequisites
 
-Installation
-bash
+- C++17 or higher
+- GCC/G++ compiler
+- Make build system
+- Linux/Unix environment (for `fork()` and system calls)
+
+### Installation
+
+```bash
 # Clone the repository
 git clone <repo-url>
 cd FileEncryptor_and_Decryptor
@@ -114,37 +131,54 @@ make
 
 # Verify build
 ls -la encrypt_decrypt cryption
-Configuration
-The encryption key is stored in .env file:
+```
 
-bash
+### Configuration
+
+The encryption key is stored in the `.env` file:
+
+```bash
 # View current key
 cat .env
 
 # Change encryption key
 echo "YourNewSecureKey" > .env
-💻 Usage
-Method 1: Batch Processing (encrypt_decrypt)
+```
+
+---
+
+## 💻 Usage
+
+### Method 1: Batch Processing (`encrypt_decrypt`)
+
 Process all files in a directory at once:
 
-bash
+```bash
 ./encrypt_decrypt
+```
+
 Follow the prompts:
 
-text
+```
 Enter the directory path: ./test
 Enter the action (encrypt/decrypt): ENCRYPT
-Method 2: Single File Processing (cryption)
+```
+
+### Method 2: Single File Processing (`cryption`)
+
 Process individual files:
 
-bash
+```bash
 # Encrypt a file
 ./cryption encrypt input.txt output.enc
 
 # Decrypt a file
 ./cryption decrypt output.enc output.txt
-Examples
-bash
+```
+
+### Examples
+
+```bash
 # Create test files
 echo "Secret message" > test/file1.txt
 echo "Confidential data" > test/file2.txt
@@ -164,46 +198,75 @@ Enter the action (encrypt/decrypt): DECRYPT
 
 # Verify decryption
 cat test/file1.txt  # Shows original content
-🔐 Encryption Mechanism
-XOR Encryption
-The program uses XOR encryption with a key from .env:
+```
 
-cpp
+---
+
+## 🔐 Encryption Mechanism
+
+### XOR Encryption
+
+The program uses XOR encryption with a key from `.env`:
+
+```cpp
 // Encryption
 char encrypted = plaintext ^ key;
 
 // Decryption (same operation)
 char decrypted = ciphertext ^ key;
-Key Management
-Key stored in .env file
+```
 
-Can be changed without recompilation
+### Key Management
 
-Same key required for encryption and decryption
+- Key stored in `.env` file
+- Can be changed without recompilation
+- Same key required for encryption and decryption
 
-Warning: XOR encryption is for educational purposes only
+> ⚠️ **Warning:** XOR encryption is for educational purposes only and should not be used to protect sensitive data in production systems.
 
-🧠 Design Patterns Used
-Pattern	Implementation
-Queue Pattern	Task management in ProcessManagement
-Factory Pattern	Task creation from serialized data
-Strategy Pattern	Encryption algorithm selection
-RAII	Automatic resource management
-Singleton	Implicit in ProcessManagement
-🔧 Build System
-Makefile Commands
-bash
+---
+
+## 🧠 Design Patterns Used
+
+| Pattern | Implementation |
+|---|---|
+| Queue Pattern | Task management in `ProcessManagement` |
+| Factory Pattern | Task creation from serialized data |
+| Strategy Pattern | Encryption algorithm selection |
+| RAII | Automatic resource management |
+| Singleton | Implicit in `ProcessManagement` |
+
+---
+
+## 🔧 Build System
+
+### Makefile Commands
+
+```bash
 make        # Build the project
 make clean  # Remove object files and executables
 make run    # Run the main program
-Compilation Flags
--std=c++17: C++17 standard
+```
 
--g: Debug symbols
+### Compilation Flags
 
--Wall: All warnings
+- `-std=c++17` — C++17 standard
+- `-g` — Debug symbols
+- `-Wall` — All warnings
+- `-I` — Include directories
 
--I: Include directories
+---
 
-🧪 Testing
-bash
+## 🧪 Testing
+
+Test files can be added to the `test/` directory and processed using either the batch (`encrypt_decrypt`) or single-file (`cryption`) executables described above.
+
+---
+
+## 📄 License
+
+Add your license information here.
+
+## 🤝 Contributing
+
+Contributions, issues, and feature requests are welcome. Feel free to check the issues page if you want to contribute.
